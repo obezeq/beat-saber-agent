@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+bsagent/data/*.json linguist-generated
+docs/images/*.svg linguist-generated

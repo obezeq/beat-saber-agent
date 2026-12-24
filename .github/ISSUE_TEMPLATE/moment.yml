@@ -1,0 +1,39 @@
+name: A moment in a map feels wrong
+description: You played a generated map and something felt awkward, boring, too hard or out of time.
+title: "[moment] "
+labels: [playtest]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach the song or the map if the music is commercial. The second and the level are enough to start.
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options: [Easy, Normal, Hard, Expert, Expert+]
+    validations:
+      required: true
+  - type: input
+    id: second
+    attributes:
+      label: Second in the game
+      placeholder: "1:02"
+    validations:
+      required: true
+  - type: textarea
+    id: felt
+    attributes:
+      label: What did you feel, and what did you expect?
+      placeholder: My right hand had to go up twice in a row. I expected both hands to open on that word.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes at that moment
+      description: Output of `python -m bsagent at <slug> 1:02 Expert`, if you have the project at hand.
+      render: text
+  - type: input
+    id: headset
+    attributes:
+      label: Headset and game version

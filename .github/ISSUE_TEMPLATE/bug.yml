@@ -1,0 +1,25 @@
+name: Something fails
+description: A command stops, a check is wrong or the instructions do not work.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and its output
+      description: Remove keys and private paths before pasting.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `python -m bsagent doctor`
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Ubuntu 26.04, Python 3.12, Claude Code

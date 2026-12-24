@@ -1,0 +1,57 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# songs and maps are private: commercial music, its analysis, its covers and the finished maps never enter the repository
+/songs/
+/maps/
+*.mp3
+*.aac
+*.wma
+*.webm
+*.mp4
+*.part
+*.flac
+*.wav
+*.m4a
+*.opus
+*.ogg
+*.egg
+*.zip
+*.aif
+*.aiff
+*.MP3
+*.WAV
+*.FLAC
+*.M4A
+*.OGG
+*.OPUS
+*.AIF
+*.AIFF
+
+# heavy or private intermediates: stems, transcripts with full lyrics, built notes, screenshots
+/work/
+
+# local tools installed by scripts/setup.sh
+/.toolchain/
+.venv/
+
+# Python, Node, editors, OS
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# personal agent settings
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md

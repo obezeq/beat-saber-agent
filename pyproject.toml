@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beat-saber-agent"
+version = "2.0.0"
+description = "Your coding agent turns a song into a Beat Saber map whose gestures follow the lyrics"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2", "scipy>=1.13"]
+
+[project.optional-dependencies]
+# only needed to analyze a new song (stems, beats, onsets); building and checking existing songs works without it
+audio = [
+  "torch==2.8.0", "torchaudio==2.8.0", "demucs>=4", "librosa>=0.10", "soundfile>=0.12", "einops", "rotary-embedding-torch",
+  "beat_this @ https://github.com/CPJKU/beat_this/archive/b95c8ab0c58c2d9fcfd40508ae8dffbc05ac4f5c.zip",
+]
+
+[tool.setuptools.packages.find]
+include = ["bsagent*"]
+
+[tool.setuptools.package-data]
+bsagent = ["data/*", "data/demo/*", "preview/*"]

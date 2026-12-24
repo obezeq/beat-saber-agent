@@ -1,0 +1,71 @@
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -1,10 +1,8 @@
+ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+-import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
+ 
+ plugins {
+     kotlin("multiplatform") version "2.1.0"
+     kotlin("plugin.serialization") version "2.1.0"
+-    id("org.jlleitschuh.gradle.ktlint") version "11.5.1"
+     id("maven-publish")
+ }
+ 
+@@ -31,9 +29,6 @@
+             useJUnit()
+         }
+     }
+-    js(IR) {
+-        browser()
+-    }
+ 
+     sourceSets {
+         val commonMain by getting {
+@@ -51,16 +46,6 @@
+                 implementation(kotlin("test"))
+             }
+         }
+-        val jsMain by getting {
+-            with(languageSettings) {
+-                optIn("kotlinx.serialization.ExperimentalSerializationApi")
+-            }
+-        }
+-        val jsTest by getting {
+-            dependencies {
+-                implementation(kotlin("test-js"))
+-            }
+-        }
+         val jvmMain by getting {
+             repositories {
+                 mavenCentral()
+@@ -116,6 +101,7 @@
+                 implementation("com.twelvemonkeys.imageio:imageio-jpeg:3.6.1")
+                 implementation("org.sejda.imageio:webp-imageio:0.1.6")
+                 implementation("nwaldispuehl:java-lame:3.98.4")
++                implementation("com.googlecode.soundlibs:vorbisspi:1.0.3.3")
+ 
+                 implementation("net.lingala.zip4j:zip4j:2.11.6-SNAPSHOT")
+ 
+@@ -129,12 +115,6 @@
+     }
+ }
+ 
+-ktlint {
+-    version.set("0.50.0")
+-    reporters {
+-        reporter(ReporterType.CHECKSTYLE)
+-    }
+-}
+ 
+ publishing {
+     repositories {
+@@ -148,3 +128,9 @@
+         }
+     }
+ }
++
++// The validator and every jar it needs, in one folder
++tasks.register<Copy>("validatorLib") {
++    from(tasks.named("jvmJar"), configurations.named("jvmRuntimeClasspath"))
++    into(layout.buildDirectory.dir("validator-lib"))
++}
